@@ -1,8 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import {
+  Suspense,
+  useEffect,
+  useState,
+} from 'react';
 
-import { useSearchParams } from 'next/navigation';
+import {
+  useSearchParams,
+} from 'next/navigation';
 
 import { api } from '../../services/api';
 
@@ -17,7 +23,7 @@ type Status =
   | 'success'
   | 'error';
 
-export default function RecoverPage() {
+function RecoverContent() {
   const params =
     useSearchParams();
 
@@ -72,9 +78,7 @@ export default function RecoverPage() {
           window.location.href =
             '/';
         }, 2500);
-      } catch (
-        error
-      ) {
+      } catch {
         setStatus(
           'error',
         );
@@ -108,8 +112,6 @@ export default function RecoverPage() {
           text-center
         "
       >
-        {/* Icon */}
-
         <div
           className="
             w-24
@@ -155,8 +157,6 @@ export default function RecoverPage() {
           )}
         </div>
 
-        {/* Heading */}
-
         <h1
           className="
             text-3xl
@@ -177,8 +177,6 @@ export default function RecoverPage() {
             'Recovery Failed'}
         </h1>
 
-        {/* Message */}
-
         <p
           className="
             text-slate-400
@@ -187,8 +185,6 @@ export default function RecoverPage() {
         >
           {message}
         </p>
-
-        {/* Loading Bar */}
 
         {status ===
           'loading' && (
@@ -215,8 +211,6 @@ export default function RecoverPage() {
           </div>
         )}
 
-        {/* Return Home */}
-
         {status ===
           'error' && (
           <button
@@ -242,5 +236,21 @@ export default function RecoverPage() {
         )}
       </div>
     </main>
+  );
+}
+
+export default function RecoverPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen flex items-center justify-center">
+          <div className="glass p-10 rounded-2xl">
+            Loading...
+          </div>
+        </main>
+      }
+    >
+      <RecoverContent />
+    </Suspense>
   );
 }
